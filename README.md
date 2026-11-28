@@ -1,18 +1,23 @@
-# Arabic Perfect Setup (auto-updating AIOStreams template)
+# Arabic Perfect Setup
 
-This repository rebuilds the Arabic edition of the numb3rs AIOStreams template
-every day and hosts it at a fixed link, so AIOStreams can offer **Apply Update**
-when numb3rs (or the Arabic layer) changes.
+Files for an Arabic Nuvio setup built on the numb3rs Streaming Perfect Setup.
+None of them hold API keys, debrid keys, addon links or account details; those
+stay in your own AIOStreams, AIOMetadata and Nuvio configurations.
 
-## Template link
+## Files
 
-`https://raw.githubusercontent.com/aelhusseini/arabic-perfect-setup/main/templates/AIOStreams-Arabic-Edition.json`
+| File | Use it in | Link |
+|---|---|---|
+| `templates/AIOStreams-Arabic-Edition.json` | AIOStreams: **Templates → Import**, paste the link, **Go** | `https://raw.githubusercontent.com/aelhusseini/arabic-perfect-setup/main/templates/AIOStreams-Arabic-Edition.json` |
+| `aiometadata/AIOMetadata-Arabic.json` | AIOMetadata: **Configuration → Import**, then **Save Configuration** (your keys stay) | `https://raw.githubusercontent.com/aelhusseini/arabic-perfect-setup/main/aiometadata/AIOMetadata-Arabic.json` |
+| `collections/Nuvio-Arabic-Simple.json` | Nuvio: **Settings → Layout → Collections → Import** (or by link on Google TV) | `https://raw.githubusercontent.com/aelhusseini/arabic-perfect-setup/main/collections/Nuvio-Arabic-Simple.json` |
 
-In AIOStreams: **Save & Install → Import → Import Template**, paste that link,
-**Go**, and continue as in the guide. Import by link (not from a file) so
-AIOStreams remembers where to check for updates.
+Import the AIOStreams template by link (not from a file) so AIOStreams
+remembers where to check for updates. AIOMetadata imports from a file: open
+`aiometadata/AIOMetadata-Arabic.json` on GitHub, choose **Download raw file**,
+and import the downloaded file.
 
-## How it stays current
+## How the AIOStreams template stays current
 
 - Every day at 03:17 UTC the workflow downloads numb3rs' current template,
   reapplies the Arabic layer with `scripts/build_aiostreams.py`, and commits
@@ -23,5 +28,12 @@ AIOStreams remembers where to check for updates.
   hand, open **Actions → Rebuild Arabic template → Run workflow**.
 
 TamTaro's filters and Vidhin's regexes are synced by AIOStreams itself and
-never need a rebuild. The template holds no API keys, debrid keys or addon links;
-those stay in your own AIOStreams configuration.
+never need a rebuild.
+
+## The other two files
+
+`AIOMetadata-Arabic.json` holds AI search (Gemini, with web search) and the 273
+TMDB catalogs behind the Arabic rows, with Home rows, watch tracking and
+unreleased titles off. `Nuvio-Arabic-Simple.json` puts those catalogs on Nuvio's
+Home as two rows, عربي and حسب البلد. Both are updated by hand; the commit
+history shows every change.
