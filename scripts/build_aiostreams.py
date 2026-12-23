@@ -248,8 +248,8 @@ arabic_inputs = [
         "id": "aradeb",
         "name": "Aradeb (Arabic Private Trackers)",
         "description": (
-            "Adds **Aradeb** inside AIOStreams so its Arabic results are merged, sorted and formatted "
-            "with everything else. Aradeb plays through the debrid services set **in your Aradeb "
+            "Adds **Aradeb** inside AIOStreams so its Arabic results appear in the same list as "
+            "everything else, with Aradeb's own labels. Aradeb plays through the debrid services set **in your Aradeb "
             "configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this "
             "template (Result Passthrough, as Aradeb's guide asks), because Arabic release names often "
             "fail the normal title and language checks. A file another addon also has can show "
@@ -270,7 +270,9 @@ arabic_inputs = [
             "first step enable each one, add its key, and drag them into the same order as "
             "**Services** here. Other recommended Aradeb settings: Enhanced metadata **off**, "
             "Search **on**, Catalogs **Clear all**, so AIOStreams brings Aradeb's Arabic search and "
-            "nothing else besides streams. The link can play through your debrid accounts, so keep "
+            "nothing else besides streams. **Turkish series** are the exception: Aradeb says they need "
+            "its own metadata, placed above other metadata addons, so with Enhanced metadata off their "
+            "episodes may not match. For those, install Aradeb separately as well. The link can play through your debrid accounts, so keep "
             "it private."
         ),
         "type": "url",
@@ -305,7 +307,8 @@ arabic_inputs = [
             "* **Top for Arabic titles** (recommended): Aradeb comes first, in its own order, when "
             "the title is originally Arabic. For other titles it comes after the results that are "
             "ready to play and before the ones that are not.\n"
-            "* **Sorted with everything**: best when Aradeb has only one debrid service on.\n"
+            "* **Sorted with everything**: best when Aradeb has only one debrid service on, and the "
+            "only choice where the Arabic dub and hardsub options below also move Aradeb's results.\n"
             "* **Always pinned on top**: also puts Aradeb's results (often Arabic-hardsubbed) above "
             "better international releases of foreign titles."
         ),

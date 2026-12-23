@@ -32,6 +32,10 @@ so the template keeps Aradeb's label and puts Aradeb first for Arabic titles.
 For foreign titles, Aradeb results come after the other ready results and before
 the ones that are not ready.
 
+Turkish series need Aradeb's own metadata, placed above other metadata addons
+such as AIOMetadata. This setup keeps that metadata off, so for Turkish series
+install Aradeb separately as well, with Enhanced metadata on.
+
 Coming from the version with three Aradeb links: add the other services to your
 main Aradeb configuration before applying the template update, because the
 second and third link fields are gone.
