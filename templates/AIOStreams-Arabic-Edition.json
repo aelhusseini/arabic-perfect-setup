@@ -2,10 +2,10 @@
   "metadata": {
     "id": "arabic-edition.perfect-setup",
     "name": "Streaming Perfect Setup · Arabic Edition",
-    "description": "Arabic edition of the numb3rs Streaming Perfect Setup template (based on v2.0.10, by Lucky Numb3rs, with TamTaro's SEL and Vidhin's regexes). Everything upstream is kept, plus an Arabic layer:\n* **Aradeb** (Arabic private trackers, one link for all your debrid services, duplicates merged) and **Disney Arabic Dub** in the same sorted list, never filtered out\n* Relaxed title/year/digital-release checks for **Arabic-original** titles only\n* Optional ranking for **Arabic dubs** and **Arabic hardsubs** on foreign titles\n* **SubDL / SubSource** Arabic subtitle addons\n* Optional **Usenet** from your own indexers, played through TorBox Pro\n* Debrid order TorBox → AllDebrid → Premiumize for duplicate cached results",
+    "description": "Arabic edition of the numb3rs Streaming Perfect Setup template (based on v2.0.10, by Lucky Numb3rs, with TamTaro's SEL and Vidhin's regexes). Everything upstream is kept, plus an Arabic layer:\n* **Aradeb** (Arabic private trackers, one link for all your debrid services) and **Disney Arabic Dub** in the same sorted list, never filtered out\n* Relaxed title/year/digital-release checks for **Arabic-original** titles only\n* Optional ranking for **Arabic dubs** and **Arabic hardsubs** on foreign titles\n* **SubDL / SubSource** Arabic subtitle addons\n* Optional **Usenet** from your own indexers, played through TorBox Pro\n* Debrid order TorBox → AllDebrid → Premiumize for duplicate cached results",
     "source": "external",
     "author": "Numb3rs AR Edition",
-    "version": "2026.1223.1436",
+    "version": "2026.1223.1450",
     "category": "Full",
     "serviceRequired": false,
     "inputs": [
@@ -739,7 +739,7 @@
       {
         "id": "aradeb",
         "name": "Aradeb (Arabic Private Trackers)",
-        "description": "Adds **Aradeb** inside AIOStreams so its Arabic results are merged, sorted and formatted with everything else. Aradeb plays through the debrid services set **in your Aradeb configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this template, because Arabic release names often fail the normal title and language checks; only duplicates of the same release are merged. Keep the addon name **Aradeb**: the filter bypass looks for that name.",
+        "description": "Adds **Aradeb** inside AIOStreams so its Arabic results are merged, sorted and formatted with everything else. Aradeb plays through the debrid services set **in your Aradeb configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this template (Result Passthrough, as Aradeb's guide asks), because Arabic release names often fail the normal title and language checks. A file another addon also has can show twice. With several services on, playing a file can also add it to the services that do not have it yet. Keep the addon name **Aradeb**: **Aradeb Position** looks for it.",
         "type": "boolean",
         "required": false,
         "default": true
@@ -1326,9 +1326,9 @@
     "sourceUrl": "https://raw.githubusercontent.com/aelhusseini/arabic-perfect-setup/main/templates/AIOStreams-Arabic-Edition.json",
     "changelog": [
       {
-        "version": "2026.1223.1436",
+        "version": "2026.1223.1450",
         "date": "2026-12-23",
-        "content": "- Aradeb 2.1 supports several debrid services in one configuration, so the template now takes one Aradeb link instead of three\n- **If you used the second or third link:** those fields are gone. Open your main Aradeb configuration, enable the other services there, add their keys, put them in the same order as **Services** and save. Check that the link here matches the one Aradeb shows\n- Aradeb now returns one result for all services, which AIOStreams counts as uncached unless every service has it cached. So Aradeb results keep Aradeb's own label, which shows the real state per service, and **Aradeb Position** has a new default, **Top for Arabic titles**. If your earlier choice is filled in, change it to that"
+        "content": "- Aradeb 2.1 supports several debrid services in one configuration, so the template now takes one Aradeb link instead of three\n- **If you used the second or third link:** those fields are gone. Open your main Aradeb configuration, enable the other services there, add their keys, put them in the same order as **Services** and save. Check that the link here matches the one Aradeb shows\n- Aradeb now returns one result for all services, which AIOStreams counts as uncached unless every service has it cached. So Aradeb results keep Aradeb's own label, which shows the real state per service, and **Aradeb Position** has a new default, **Top for Arabic titles**. If your earlier choice is filled in, change it to that\n- Aradeb now uses Result Passthrough, as its guide asks: none of its results are removed, so a file another addon also has can show twice"
       },
       {
         "version": "2026.1122.1844",
@@ -1478,7 +1478,7 @@
           },
           "libraryAddon": false,
           "formatPassthrough": true,
-          "resultPassthrough": false
+          "resultPassthrough": true
         }
       },
       {
@@ -2214,11 +2214,6 @@
       {
         "__if": "inputs.arabicOriginals",
         "expression": "/*Arabic Originals*/ originalLanguage == 'Arabic' ? passthrough(negate(addon(streams, 'Knaben', 'Usenet', 'Usenet 2'), streams), 'title', 'year', 'digitalRelease') : []",
-        "enabled": true
-      },
-      {
-        "__if": "inputs.aradeb",
-        "expression": "/*Aradeb*/ passthrough(addon(streams, 'Aradeb'), 'filter', 'language', 'subtitle', 'limit', 'excluded', 'required', 'title', 'year', 'episode', 'digitalRelease')",
         "enabled": true
       }
     ],

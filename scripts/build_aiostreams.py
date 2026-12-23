@@ -38,7 +38,9 @@ CHANGELOG = [
             "- Aradeb now returns one result for all services, which AIOStreams counts as uncached "
             "unless every service has it cached. So Aradeb results keep Aradeb's own label, which "
             "shows the real state per service, and **Aradeb Position** has a new default, **Top for "
-            "Arabic titles**. If your earlier choice is filled in, change it to that"
+            "Arabic titles**. If your earlier choice is filled in, change it to that\n"
+            "- Aradeb now uses Result Passthrough, as its guide asks: none of its results are removed, "
+            "so a file another addon also has can show twice"
         ),
     },
     {
@@ -135,7 +137,7 @@ meta["description"] = (
     "Arabic edition of the numb3rs Streaming Perfect Setup template "
     f"(based on v{base_version}, by Lucky Numb3rs, with TamTaro's SEL and Vidhin's regexes). "
     "Everything upstream is kept, plus an Arabic layer:\n"
-    "* **Aradeb** (Arabic private trackers, one link for all your debrid services, duplicates merged) and **Disney Arabic Dub** in the same sorted list, never filtered out\n"
+    "* **Aradeb** (Arabic private trackers, one link for all your debrid services) and **Disney Arabic Dub** in the same sorted list, never filtered out\n"
     "* Relaxed title/year/digital-release checks for **Arabic-original** titles only\n"
     "* Optional ranking for **Arabic dubs** and **Arabic hardsubs** on foreign titles\n"
     "* **SubDL / SubSource** Arabic subtitle addons\n"
@@ -249,9 +251,10 @@ arabic_inputs = [
             "Adds **Aradeb** inside AIOStreams so its Arabic results are merged, sorted and formatted "
             "with everything else. Aradeb plays through the debrid services set **in your Aradeb "
             "configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this "
-            "template, because Arabic release names often fail the normal title and language checks; "
-            "only duplicates of the same release are merged. Keep the addon name **Aradeb**: the "
-            "filter bypass looks for that name."
+            "template (Result Passthrough, as Aradeb's guide asks), because Arabic release names often "
+            "fail the normal title and language checks. A file another addon also has can show "
+            "twice. With several services on, playing a file can also add it to the services that "
+            "do not have it yet. Keep the addon name **Aradeb**: **Aradeb Position** looks for it."
         ),
         "type": "boolean",
         "required": False,
@@ -553,9 +556,9 @@ aradeb_preset = {
         # Aradeb's own label is the only place that shows which service has
         # the file cached (for example "TB cached, AD and PM not").
         "formatPassthrough": True,
-        # Not resultPassthrough: that would also skip deduplication. The
-        # "Aradeb" included expression below bypasses every other stage.
-        "resultPassthrough": False,
+        # Aradeb's guide asks for this: Arabic names often fail the filters. It
+        # also skips deduplication, which only mattered with several links.
+        "resultPassthrough": True,
     },
 }
 disney_preset = {
@@ -723,17 +726,6 @@ included.append({
         "/*Arabic Originals*/ originalLanguage == 'Arabic' ? "
         "passthrough(negate(addon(streams, 'Knaben', 'Usenet', 'Usenet 2'), streams), 'title', 'year', 'digitalRelease') : []"
     ),
-    "enabled": True,
-})
-
-# Aradeb: skip every filtering stage except deduplication, so the same release
-# from two debrid services (or from Aradeb and a public scraper) is shown once.
-ARADEB_STAGES = ["filter", "language", "subtitle", "limit", "excluded", "required",
-                 "title", "year", "episode", "digitalRelease"]
-included.append({
-    "__if": "inputs.aradeb",
-    "expression": "/*Aradeb*/ passthrough(addon(streams, 'Aradeb'), "
-                  + ", ".join(f"'{s}'" for s in ARADEB_STAGES) + ")",
     "enabled": True,
 })
 
