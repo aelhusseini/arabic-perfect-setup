@@ -17,6 +17,24 @@ remembers where to check for updates. AIOMetadata imports from a file: open
 `aiometadata/AIOMetadata-Arabic.json` on GitHub, choose **Download raw file**,
 and import the downloaded file.
 
+## Aradeb and several debrid services
+
+Aradeb 2.1 supports several debrid services in one configuration, so the
+template takes a single Aradeb link. In the first step of Aradeb's configure
+page, enable each service, add its key, and drag the services into the same
+order as **Services** in AIOStreams. Save, then paste the **Full manifest URL**
+into **Aradeb Manifest URL**. That link can play through your debrid accounts,
+so keep it private.
+
+Aradeb returns one result for all services, labelled for example
+`⚡ TB • ⏳ AD • PM` (ready on TorBox only). AIOStreams counts that as uncached,
+so the template keeps Aradeb's label and puts Aradeb first for Arabic titles.
+For foreign titles, Aradeb results sit below other cached results.
+
+Coming from the version with three Aradeb links: add the other services to your
+main Aradeb configuration before applying the template update, because the
+second and third link fields are gone.
+
 ## How the AIOStreams template stays current
 
 - Every day at 03:17 UTC the workflow downloads numb3rs' current template,

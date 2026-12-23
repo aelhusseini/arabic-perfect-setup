@@ -24,8 +24,23 @@ ap.add_argument("--previous")
 args = ap.parse_args()
 src_path, out_path = args.src, args.out
 
-FILE_VERSION = "1.6.2"  # version used for the downloadable file (no --previous)
+FILE_VERSION = "1.7.0"  # version used for the downloadable file (no --previous)
 CHANGELOG = [
+    {
+        "version": "1.7.0",
+        "date": "2026-12-23",
+        "content": (
+            "- Aradeb 2.1 supports several debrid services in one configuration, so the template now "
+            "takes one Aradeb link instead of three\n"
+            "- **If you used the second or third link:** those fields are gone. Open your main Aradeb "
+            "configuration, enable the other services there, add their keys, put them in the same "
+            "order as **Services** and save. Check that the link here matches the one Aradeb shows\n"
+            "- Aradeb now returns one result for all services, which AIOStreams counts as uncached "
+            "unless every service has it cached. So Aradeb results keep Aradeb's own label, which "
+            "shows the real state per service, and **Aradeb Position** has a new default, **Top for "
+            "Arabic titles**. If your earlier choice is filled in, change it to that"
+        ),
+    },
     {
         "version": "1.6.2",
         "date": "2026-11-22",
@@ -120,7 +135,7 @@ meta["description"] = (
     "Arabic edition of the numb3rs Streaming Perfect Setup template "
     f"(based on v{base_version}, by Lucky Numb3rs, with TamTaro's SEL and Vidhin's regexes). "
     "Everything upstream is kept, plus an Arabic layer:\n"
-    "* **Aradeb** (Arabic private trackers, up to one link per debrid service, duplicates merged) and **Disney Arabic Dub** in the same sorted list, never filtered out\n"
+    "* **Aradeb** (Arabic private trackers, one link for all your debrid services, duplicates merged) and **Disney Arabic Dub** in the same sorted list, never filtered out\n"
     "* Relaxed title/year/digital-release checks for **Arabic-original** titles only\n"
     "* Optional ranking for **Arabic dubs** and **Arabic hardsubs** on foreign titles\n"
     "* **SubDL / SubSource** Arabic subtitle addons\n"
@@ -232,8 +247,8 @@ arabic_inputs = [
         "name": "Aradeb (Arabic Private Trackers)",
         "description": (
             "Adds **Aradeb** inside AIOStreams so its Arabic results are merged, sorted and formatted "
-            "with everything else. Aradeb plays through the debrid service set **in each Aradeb "
-            "configuration** (Aradeb 2.0 allows one per configuration), not the services you pick here. Its results skip every filter in this "
+            "with everything else. Aradeb plays through the debrid services set **in your Aradeb "
+            "configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this "
             "template, because Arabic release names often fail the normal title and language checks; "
             "only duplicates of the same release are merged. Keep the addon name **Aradeb**: the "
             "filter bypass looks for that name."
@@ -247,39 +262,16 @@ arabic_inputs = [
         "id": "aradebUrl",
         "name": "Aradeb Manifest URL",
         "description": (
-            "The **Full manifest URL** of your Aradeb configuration for TorBox (aradeb.518878.xyz → "
-            "Install, ends in **/manifest.json**). Recommended Aradeb settings for this one: "
-            "Enhanced metadata **off**, Search **on**, Catalogs **Clear all**, so AIOStreams brings "
-            "Aradeb's Arabic search and nothing else besides streams. The link can play through your "
-            "debrid account, so keep it private."
+            "The **Full manifest URL** of your Aradeb configuration (aradeb.518878.xyz → Install, "
+            "ends in **/manifest.json**). One link covers all your debrid services: in Aradeb's "
+            "first step enable each one, add its key, and drag them into the same order as "
+            "**Services** here. Other recommended Aradeb settings: Enhanced metadata **off**, "
+            "Search **on**, Catalogs **Clear all**, so AIOStreams brings Aradeb's Arabic search and "
+            "nothing else besides streams. The link can play through your debrid accounts, so keep "
+            "it private."
         ),
         "type": "url",
         "required": True,
-    },
-    {
-        "__if": "inputs.aradeb",
-        "id": "aradebUrl2",
-        "name": "Second Aradeb Manifest URL (optional)",
-        "description": (
-            "Aradeb allows one debrid service per configuration, so make one configuration per "
-            "service and paste the AllDebrid one here to check that service's cache too. Extra links "
-            "are asked for streams only, whatever rows the configuration has. When AIOStreams sees the same release from two links it "
-            "keeps one: a cached copy beats an uncached one, and when both are cached the copy "
-            "from the service higher in **Services** wins."
-        ),
-        "type": "url",
-        "required": False,
-    },
-    {
-        "__if": "inputs.aradeb",
-        "id": "aradebUrl3",
-        "name": "Third Aradeb Manifest URL (optional)",
-        "description": (
-            "The Aradeb configuration for a third debrid service (for example Premiumize). Turn "
-            "everything off in it except the debrid service: it is only asked for streams."
-        ),
-        "type": "url",
-        "required": False,
     },
     {
         "__if": "inputs.aradeb",
@@ -287,7 +279,7 @@ arabic_inputs = [
         "name": "Aradeb Resources",
         "description": (
             "* **Streams + Aradeb search** (recommended): AIOStreams also serves whatever catalogs the "
-            "main Aradeb configuration has on. With its rows cleared in Aradeb, that is just Aradeb's "
+            "Aradeb configuration has on. With its rows cleared in Aradeb, that is just Aradeb's "
             "Arabic and Latin title search.\n"
             "* **Streams only**: AIOStreams only asks Aradeb for streams."
         ),
@@ -304,16 +296,20 @@ arabic_inputs = [
         "id": "aradebPosition",
         "name": "Aradeb Position",
         "description": (
-            "* **Sorted with everything** (recommended): Aradeb results compete on resolution, "
-            "quality and score like any other source.\n"
-            "* **Pinned on top**: Aradeb results always come first. Aradeb also answers for many "
-            "foreign titles (often Arabic-hardsubbed), so pinning pushes those above better "
-            "international releases."
+            "With several debrid services on, AIOStreams counts an Aradeb result as uncached unless "
+            "every service has it cached (⚡ on Aradeb's label shows the services that do), so "
+            "sorting alone would put it below the other cached results.\n"
+            "* **Top for Arabic titles** (recommended): Aradeb comes first when the title is "
+            "originally Arabic, and is sorted normally for everything else.\n"
+            "* **Sorted with everything**: best when Aradeb has only one debrid service on.\n"
+            "* **Always pinned on top**: also puts Aradeb's results (often Arabic-hardsubbed) above "
+            "better international releases of foreign titles."
         ),
         "type": "select",
         "required": False,
-        "default": "none",
+        "default": "arabic",
         "options": [
+            {"value": "arabic", "label": "Top for Arabic titles"},
             {"value": "none", "label": "Sorted with everything"},
             {"value": "top", "label": "Always pinned on top"},
         ],
@@ -551,22 +547,14 @@ aradeb_preset = {
             "default": {"__remove": True},
         },
         "libraryAddon": False,
-        "formatPassthrough": False,
+        # Aradeb's own label is the only place that shows which service has
+        # the file cached (for example "TB cached, AD and PM not").
+        "formatPassthrough": True,
         # Not resultPassthrough: that would also skip deduplication. The
         # "Aradeb" included expression below bypasses every other stage.
         "resultPassthrough": False,
     },
 }
-# Extra Aradeb links (one per debrid service): streams only, same name so the
-# included expression and the formatter treat them as one source.
-aradeb_extra_presets = []
-for n, iid in ((2, "ar2"), (3, "ar3")):
-    extra = copy.deepcopy(aradeb_preset)
-    extra["__if"] = f"inputs.aradeb and inputs.aradebUrl{n}"
-    extra["instanceId"] = iid
-    extra["options"]["manifestUrl"] = "{{inputs.aradebUrl%d}}" % n
-    extra["options"]["resources"] = ["stream"]
-    aradeb_extra_presets.append(extra)
 disney_preset = {
     "__if": "inputs.disneyDub",
     "category": "Arabic",
@@ -589,7 +577,7 @@ disney_preset = {
         "resultPassthrough": True,
     },
 }
-presets[lib_idx + 1:lib_idx + 1] = [aradeb_preset, *aradeb_extra_presets, disney_preset]
+presets[lib_idx + 1:lib_idx + 1] = [aradeb_preset, disney_preset]
 
 # Usenet indexers (Newznab), played through TorBox only. Skipped for HTTP-only,
 # like numb3rs' other debrid scrapers.
@@ -712,6 +700,14 @@ excluded.append({
     "enabled": True,
 })
 
+# Pins run after sorting and are only read from excluded expressions. pin()
+# returns nothing, so this never removes a stream.
+excluded.append({
+    "__if": "inputs.aradeb and inputs.aradebPosition == arabic",
+    "expression": "/*Aradeb Top*/ originalLanguage == 'Arabic' ? pin(addon(streams, 'Aradeb'), 'top') : []",
+    "enabled": True,
+})
+
 included = cfg.setdefault("includedStreamExpressions", [])
 included.append({
     "__if": "inputs.arabicOriginals",
@@ -723,7 +719,7 @@ included.append({
 })
 
 # Aradeb: skip every filtering stage except deduplication, so the same release
-# from two Aradeb links (or from Aradeb and a public scraper) is shown once.
+# from two debrid services (or from Aradeb and a public scraper) is shown once.
 ARADEB_STAGES = ["filter", "language", "subtitle", "limit", "excluded", "required",
                  "title", "year", "episode", "digitalRelease"]
 included.append({
@@ -757,11 +753,22 @@ if args.previous:
         now = datetime.datetime.now(datetime.timezone.utc)
         meta["version"] = f"{now.year}.{now.month * 100 + now.day}.{now.hour * 100 + now.minute}"
         older = prev["metadata"].get("changelog", []) if prev else meta["changelog"]
-        meta["changelog"] = ([{
+        # Hand-written notes not published yet go in this version's entry, because
+        # users on a date-based version would not see one numbered 1.x as new.
+        rebuilt = "- Rebuilt: "
+        notes = [e["content"] for e in CHANGELOG
+                 if not any(e["content"] in o["content"] for o in older)]
+        content = "\n".join(notes) or (
+            f"{rebuilt}numb3rs template (v{base_version}) or the Arabic layer changed")
+        entries = [{
             "version": meta["version"],
             "date": now.strftime("%Y-%m-%d"),
-            "content": f"- Rebuilt: numb3rs template (v{base_version}) or the Arabic layer changed",
-        }] + older)[:20]
+            "content": content,
+        }] + older
+        # Only automatic entries are trimmed, so no note is ever announced twice.
+        auto = [e for e in entries if e["content"].startswith(rebuilt)][:12]
+        meta["changelog"] = [e for e in entries
+                             if not e["content"].startswith(rebuilt) or e in auto]
 
 json.dump(tpl, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 open(out_path, "a", encoding="utf-8").write("\n")
