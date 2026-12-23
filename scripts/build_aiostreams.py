@@ -299,8 +299,9 @@ arabic_inputs = [
             "With several debrid services on, AIOStreams counts an Aradeb result as uncached unless "
             "every service has it cached (⚡ on Aradeb's label shows the services that do), so "
             "sorting alone would put it below the other cached results.\n"
-            "* **Top for Arabic titles** (recommended): Aradeb comes first when the title is "
-            "originally Arabic, and is sorted normally for everything else.\n"
+            "* **Top for Arabic titles** (recommended): Aradeb comes first, in its own order, when "
+            "the title is originally Arabic. For other titles it comes after the results that are "
+            "ready to play and before the ones that are not.\n"
             "* **Sorted with everything**: best when Aradeb has only one debrid service on.\n"
             "* **Always pinned on top**: also puts Aradeb's results (often Arabic-hardsubbed) above "
             "better international releases of foreign titles."
@@ -543,7 +544,9 @@ aradeb_preset = {
         "mediaTypes": [],
         "pinPosition": {
             "__switch": "inputs.aradebPosition",
-            "cases": {"top": "top"},
+            # "arabic" also pins here, which keeps Aradeb's own order; the
+            # "Aradeb Top" expression below lowers it for other titles.
+            "cases": {"top": "top", "arabic": "top"},
             "default": {"__remove": True},
         },
         "libraryAddon": False,
@@ -700,11 +703,16 @@ excluded.append({
     "enabled": True,
 })
 
-# Pins run after sorting and are only read from excluded expressions. pin()
-# returns nothing, so this never removes a stream.
+# "Top for Arabic titles": the addon is pinned to the top, so for other titles
+# pin every ready result from the other addons above it. Pins are read from
+# excluded expressions after sorting; pin() returns nothing, so no stream is
+# removed.
 excluded.append({
     "__if": "inputs.aradeb and inputs.aradebPosition == arabic",
-    "expression": "/*Aradeb Top*/ originalLanguage == 'Arabic' ? pin(addon(streams, 'Aradeb'), 'top') : []",
+    "expression": (
+        "/*Aradeb Top*/ originalLanguage != 'Arabic' ? "
+        "pin(negate(merge(addon(streams, 'Aradeb'), uncached(streams)), streams), 'top') : []"
+    ),
     "enabled": True,
 })
 

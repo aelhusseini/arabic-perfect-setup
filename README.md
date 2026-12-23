@@ -29,7 +29,8 @@ so keep it private.
 Aradeb returns one result for all services, labelled for example
 `⚡ TB • ⏳ AD • PM` (ready on TorBox only). AIOStreams counts that as uncached,
 so the template keeps Aradeb's label and puts Aradeb first for Arabic titles.
-For foreign titles, Aradeb results sit below other cached results.
+For foreign titles, Aradeb results come after the other ready results and before
+the ones that are not ready.
 
 Coming from the version with three Aradeb links: add the other services to your
 main Aradeb configuration before applying the template update, because the

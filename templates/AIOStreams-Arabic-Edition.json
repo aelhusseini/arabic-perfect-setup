@@ -5,7 +5,7 @@
     "description": "Arabic edition of the numb3rs Streaming Perfect Setup template (based on v2.0.10, by Lucky Numb3rs, with TamTaro's SEL and Vidhin's regexes). Everything upstream is kept, plus an Arabic layer:\n* **Aradeb** (Arabic private trackers, one link for all your debrid services, duplicates merged) and **Disney Arabic Dub** in the same sorted list, never filtered out\n* Relaxed title/year/digital-release checks for **Arabic-original** titles only\n* Optional ranking for **Arabic dubs** and **Arabic hardsubs** on foreign titles\n* **SubDL / SubSource** Arabic subtitle addons\n* Optional **Usenet** from your own indexers, played through TorBox Pro\n* Debrid order TorBox → AllDebrid → Premiumize for duplicate cached results",
     "source": "external",
     "author": "Numb3rs AR Edition",
-    "version": "2026.1223.1244",
+    "version": "2026.1223.1436",
     "category": "Full",
     "serviceRequired": false,
     "inputs": [
@@ -775,7 +775,7 @@
         "__if": "inputs.aradeb",
         "id": "aradebPosition",
         "name": "Aradeb Position",
-        "description": "With several debrid services on, AIOStreams counts an Aradeb result as uncached unless every service has it cached (⚡ on Aradeb's label shows the services that do), so sorting alone would put it below the other cached results.\n* **Top for Arabic titles** (recommended): Aradeb comes first when the title is originally Arabic, and is sorted normally for everything else.\n* **Sorted with everything**: best when Aradeb has only one debrid service on.\n* **Always pinned on top**: also puts Aradeb's results (often Arabic-hardsubbed) above better international releases of foreign titles.",
+        "description": "With several debrid services on, AIOStreams counts an Aradeb result as uncached unless every service has it cached (⚡ on Aradeb's label shows the services that do), so sorting alone would put it below the other cached results.\n* **Top for Arabic titles** (recommended): Aradeb comes first, in its own order, when the title is originally Arabic. For other titles it comes after the results that are ready to play and before the ones that are not.\n* **Sorted with everything**: best when Aradeb has only one debrid service on.\n* **Always pinned on top**: also puts Aradeb's results (often Arabic-hardsubbed) above better international releases of foreign titles.",
         "type": "select",
         "required": false,
         "default": "arabic",
@@ -1326,7 +1326,7 @@
     "sourceUrl": "https://raw.githubusercontent.com/aelhusseini/arabic-perfect-setup/main/templates/AIOStreams-Arabic-Edition.json",
     "changelog": [
       {
-        "version": "2026.1223.1244",
+        "version": "2026.1223.1436",
         "date": "2026-12-23",
         "content": "- Aradeb 2.1 supports several debrid services in one configuration, so the template now takes one Aradeb link instead of three\n- **If you used the second or third link:** those fields are gone. Open your main Aradeb configuration, enable the other services there, add their keys, put them in the same order as **Services** and save. Check that the link here matches the one Aradeb shows\n- Aradeb now returns one result for all services, which AIOStreams counts as uncached unless every service has it cached. So Aradeb results keep Aradeb's own label, which shows the real state per service, and **Aradeb Position** has a new default, **Top for Arabic titles**. If your earlier choice is filled in, change it to that"
       },
@@ -1469,7 +1469,8 @@
           "pinPosition": {
             "__switch": "inputs.aradebPosition",
             "cases": {
-              "top": "top"
+              "top": "top",
+              "arabic": "top"
             },
             "default": {
               "__remove": true
@@ -2204,7 +2205,7 @@
       },
       {
         "__if": "inputs.aradeb and inputs.aradebPosition == arabic",
-        "expression": "/*Aradeb Top*/ originalLanguage == 'Arabic' ? pin(addon(streams, 'Aradeb'), 'top') : []",
+        "expression": "/*Aradeb Top*/ originalLanguage != 'Arabic' ? pin(negate(merge(addon(streams, 'Aradeb'), uncached(streams)), streams), 'top') : []",
         "enabled": true
       }
     ],
