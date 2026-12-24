@@ -26,11 +26,10 @@ order as **Services** in AIOStreams. Save, then paste the **Full manifest URL**
 into **Aradeb Manifest URL**. That link can play through your debrid accounts,
 so keep it private.
 
-Aradeb returns one result for all services, labelled for example
-`⚡ TB • ⏳ AD • PM` (ready on TorBox only). AIOStreams counts that as uncached,
-so the template keeps Aradeb's label and puts Aradeb first for Arabic titles.
-For foreign titles, Aradeb results come after the other ready results and before
-the ones that are not ready.
+Aradeb returns one result for all services and tells AIOStreams the first
+service that has the file ready, so its results are sorted like those of any
+other addon. They keep Aradeb's own labels, for example `⚡ TB • ⏳ AD • PM`
+(ready on TorBox only).
 
 Turkish series need Aradeb's own metadata, placed above other metadata addons
 such as AIOMetadata. This setup keeps that metadata off, so for Turkish series

@@ -5,7 +5,7 @@
     "description": "Arabic edition of the numb3rs Streaming Perfect Setup template (based on v2.0.10, by Lucky Numb3rs, with TamTaro's SEL and Vidhin's regexes). Everything upstream is kept, plus an Arabic layer:\n* **Aradeb** (Arabic private trackers, one link for all your debrid services) and **Disney Arabic Dub** in the same sorted list, never filtered out\n* Relaxed title/year/digital-release checks for **Arabic-original** titles only\n* Optional ranking for **Arabic dubs** and **Arabic hardsubs** on foreign titles\n* **SubDL / SubSource** Arabic subtitle addons\n* Optional **Usenet** from your own indexers, played through TorBox Pro\n* Debrid order TorBox → AllDebrid → Premiumize for duplicate cached results",
     "source": "external",
     "author": "Numb3rs AR Edition",
-    "version": "2026.1223.1457",
+    "version": "2026.1224.1450",
     "category": "Full",
     "serviceRequired": false,
     "inputs": [
@@ -739,7 +739,7 @@
       {
         "id": "aradeb",
         "name": "Aradeb (Arabic Private Trackers)",
-        "description": "Adds **Aradeb** inside AIOStreams so its Arabic results appear in the same list as everything else, with Aradeb's own labels. Aradeb plays through the debrid services set **in your Aradeb configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this template (Result Passthrough, as Aradeb's guide asks), because Arabic release names often fail the normal title and language checks. A file another addon also has can show twice. With several services on, playing a file can also add it to the services that do not have it yet. Keep the addon name **Aradeb**: **Aradeb Position** looks for it.",
+        "description": "Adds **Aradeb** inside AIOStreams so its Arabic results are merged and sorted with everything else, under Aradeb's own labels. Aradeb plays through the debrid services set **in your Aradeb configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this template (Result Passthrough, as Aradeb's guide asks), because Arabic release names often fail the normal title and language checks. A file another addon also has can show twice. With several services on, playing a file can also add it to the services that do not have it yet.",
         "type": "boolean",
         "required": false,
         "default": true
@@ -775,15 +775,11 @@
         "__if": "inputs.aradeb",
         "id": "aradebPosition",
         "name": "Aradeb Position",
-        "description": "With several debrid services on, AIOStreams counts an Aradeb result as uncached unless every service has it cached (⚡ on Aradeb's label shows the services that do), so sorting alone would put it below the other cached results.\n* **Top for Arabic titles** (recommended): Aradeb comes first, in its own order, when the title is originally Arabic. For other titles it comes after the results that are ready to play and before the ones that are not.\n* **Sorted with everything**: best when Aradeb has only one debrid service on, and the only choice where the Arabic dub and hardsub options below also move Aradeb's results.\n* **Always pinned on top**: also puts Aradeb's results (often Arabic-hardsubbed) above better international releases of foreign titles.",
+        "description": "* **Sorted with everything** (recommended): ready results first, then by quality.\n* **Always pinned on top**: puts Aradeb's results (often Arabic-hardsubbed) above better international releases of foreign titles. The Arabic dub and hardsub options below then do not move them.",
         "type": "select",
         "required": false,
-        "default": "arabic",
+        "default": "none",
         "options": [
-          {
-            "value": "arabic",
-            "label": "Top for Arabic titles"
-          },
           {
             "value": "none",
             "label": "Sorted with everything"
@@ -1326,6 +1322,11 @@
     "sourceUrl": "https://raw.githubusercontent.com/aelhusseini/arabic-perfect-setup/main/templates/AIOStreams-Arabic-Edition.json",
     "changelog": [
       {
+        "version": "2026.1224.1450",
+        "date": "2026-12-24",
+        "content": "- Aradeb now tells AIOStreams which service has each file ready, so its results are sorted like everything else, for Arabic and foreign titles alike\n- **Aradeb Position**: **Top for Arabic titles** is gone because it is no longer needed. Choose **Sorted with everything**. If you leave the old choice, results are sorted the same way"
+      },
+      {
         "version": "2026.1223.1457",
         "date": "2026-12-23",
         "content": "- Aradeb 2.1 supports several debrid services in one configuration, so the template now takes one Aradeb link instead of three\n- **If you used the second or third link:** those fields are gone. Open your main Aradeb configuration, enable the other services there, add their keys, put them in the same order as **Services** and save. Check that the link here matches the one Aradeb shows\n- Aradeb now returns one result for all services, which AIOStreams counts as uncached unless every service has it cached. So Aradeb results keep Aradeb's own label, which shows the real state per service, and **Aradeb Position** has a new default, **Top for Arabic titles**. If your earlier choice is filled in, change it to that\n- Aradeb now uses Result Passthrough, as its guide asks: none of its results are removed, so a file another addon also has can show twice"
@@ -1469,8 +1470,7 @@
           "pinPosition": {
             "__switch": "inputs.aradebPosition",
             "cases": {
-              "top": "top",
-              "arabic": "top"
+              "top": "top"
             },
             "default": {
               "__remove": true
@@ -2201,11 +2201,6 @@
       {
         "__if": "inputs.arabicHardsubs == exclude",
         "expression": "/*AR Hardsub Exclude*/ originalLanguage != 'Arabic' ? keyword(streams, 'filename,folderName', 'arabic sub', 'arabic subs', 'arabic subbed', 'arabic subtitle', 'arabic subtitles', 'arabic hardsub', 'arabic hardsubs', 'ar sub', 'ar subs', 'arsub', 'arsubs', 'hardsub arabic', 'مترجم', 'مترجمة', 'ترجمة') : []",
-        "enabled": true
-      },
-      {
-        "__if": "inputs.aradeb and inputs.aradebPosition == arabic",
-        "expression": "/*Aradeb Top*/ originalLanguage != 'Arabic' ? pin(negate(merge(addon(streams, 'Aradeb'), uncached(streams)), streams), 'top') : []",
         "enabled": true
       }
     ],

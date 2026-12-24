@@ -24,8 +24,19 @@ ap.add_argument("--previous")
 args = ap.parse_args()
 src_path, out_path = args.src, args.out
 
-FILE_VERSION = "1.7.0"  # version used for the downloadable file (no --previous)
+FILE_VERSION = "1.8.0"  # version used for the downloadable file (no --previous)
 CHANGELOG = [
+    {
+        "version": "1.8.0",
+        "date": "2026-12-24",
+        "content": (
+            "- Aradeb now tells AIOStreams which service has each file ready, so its results are sorted "
+            "like everything else, for Arabic and foreign titles alike\n"
+            "- **Aradeb Position**: **Top for Arabic titles** is gone because it is no longer needed. "
+            "Choose **Sorted with everything**. If you leave the old choice, results are sorted "
+            "the same way"
+        ),
+    },
     {
         "version": "1.7.0",
         "date": "2026-12-23",
@@ -248,13 +259,13 @@ arabic_inputs = [
         "id": "aradeb",
         "name": "Aradeb (Arabic Private Trackers)",
         "description": (
-            "Adds **Aradeb** inside AIOStreams so its Arabic results appear in the same list as "
-            "everything else, with Aradeb's own labels. Aradeb plays through the debrid services set **in your Aradeb "
+            "Adds **Aradeb** inside AIOStreams so its Arabic results are merged and sorted with "
+            "everything else, under Aradeb's own labels. Aradeb plays through the debrid services set **in your Aradeb "
             "configuration** (Aradeb 2.1 allows several), not the services you pick here. Its results skip every filter in this "
             "template (Result Passthrough, as Aradeb's guide asks), because Arabic release names often "
             "fail the normal title and language checks. A file another addon also has can show "
             "twice. With several services on, playing a file can also add it to the services that "
-            "do not have it yet. Keep the addon name **Aradeb**: **Aradeb Position** looks for it."
+            "do not have it yet."
         ),
         "type": "boolean",
         "required": False,
@@ -301,22 +312,15 @@ arabic_inputs = [
         "id": "aradebPosition",
         "name": "Aradeb Position",
         "description": (
-            "With several debrid services on, AIOStreams counts an Aradeb result as uncached unless "
-            "every service has it cached (⚡ on Aradeb's label shows the services that do), so "
-            "sorting alone would put it below the other cached results.\n"
-            "* **Top for Arabic titles** (recommended): Aradeb comes first, in its own order, when "
-            "the title is originally Arabic. For other titles it comes after the results that are "
-            "ready to play and before the ones that are not.\n"
-            "* **Sorted with everything**: best when Aradeb has only one debrid service on, and the "
-            "only choice where the Arabic dub and hardsub options below also move Aradeb's results.\n"
-            "* **Always pinned on top**: also puts Aradeb's results (often Arabic-hardsubbed) above "
-            "better international releases of foreign titles."
+            "* **Sorted with everything** (recommended): ready results first, then by quality.\n"
+            "* **Always pinned on top**: puts Aradeb's results (often Arabic-hardsubbed) above "
+            "better international releases of foreign titles. The Arabic dub and hardsub options "
+            "below then do not move them."
         ),
         "type": "select",
         "required": False,
-        "default": "arabic",
+        "default": "none",
         "options": [
-            {"value": "arabic", "label": "Top for Arabic titles"},
             {"value": "none", "label": "Sorted with everything"},
             {"value": "top", "label": "Always pinned on top"},
         ],
@@ -550,14 +554,12 @@ aradeb_preset = {
         "mediaTypes": [],
         "pinPosition": {
             "__switch": "inputs.aradebPosition",
-            # "arabic" also pins here, which keeps Aradeb's own order; the
-            # "Aradeb Top" expression below lowers it for other titles.
-            "cases": {"top": "top", "arabic": "top"},
+            "cases": {"top": "top"},
             "default": {"__remove": True},
         },
         "libraryAddon": False,
-        # Aradeb's own label is the only place that shows which service has
-        # the file cached (for example "TB cached, AD and PM not").
+        # Aradeb's label names the ready services and always shows the quality,
+        # which about 1 in 8 of its filenames leave out.
         "formatPassthrough": True,
         # Aradeb's guide asks for this: Arabic names often fail the filters. It
         # also skips deduplication, which only mattered with several links.
@@ -706,19 +708,6 @@ excluded = cfg.setdefault("excludedStreamExpressions", [])
 excluded.append({
     "__if": "inputs.arabicHardsubs == exclude",
     "expression": f"/*AR Hardsub Exclude*/ {NON_ARABIC} ? {hardsub_select} : []",
-    "enabled": True,
-})
-
-# "Top for Arabic titles": the addon is pinned to the top, so for other titles
-# pin every ready result from the other addons above it. Pins are read from
-# excluded expressions after sorting; pin() returns nothing, so no stream is
-# removed.
-excluded.append({
-    "__if": "inputs.aradeb and inputs.aradebPosition == arabic",
-    "expression": (
-        "/*Aradeb Top*/ originalLanguage != 'Arabic' ? "
-        "pin(negate(merge(addon(streams, 'Aradeb'), uncached(streams)), streams), 'top') : []"
-    ),
     "enabled": True,
 })
 
